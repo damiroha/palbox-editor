@@ -1,4 +1,40 @@
-# 팰박스 에디터
+<div align="center">
+  <img src="web/app-icon.png" alt="팰박스 에디터 아이콘" width="128" />
+
+  # 팰박스 에디터
+
+  **팰월드 세이브를 한곳에서 살펴보고 편집하는 데스크톱 도구**
+
+  팰 관리부터 플레이어, 인벤토리와 교배 경로까지.
+
+  ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=windows&logoColor=white)
+  ![Go](https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go&logoColor=white)
+  ![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)
+
+  [시작하기](#-시작하기--getting-started) · [주요 기능](#-주요-기능--features) · [빌드](#-빌드--build) · [출처](#-이미지와-데이터--credits)
+</div>
+
+<br />
+
+<div align="center">
+
+## ✨ 주요 기능 / Features
+
+</div>
+
+- **팰 관리** — 팰 추가와 삭제, 능력치·스킬·노동 적성 편집
+- **플레이어** — 레벨과 포인트, 스탯 및 힘의 석상 수치 편집
+- **인벤토리 · 거점** — 아이템 검색과 추가, 슬롯 수량 변경
+- **교배 경로** — 보유 팰을 활용한 최단 경로와 부모 조합 탐색
+- **백업과 복원** — 적용 전 백업, 월드별 백업 관리 및 별도 파일 저장
+
+<br />
+
+<div align="center">
+
+## 🚀 시작하기 / Getting Started
+
+</div>
 
 Windows x64에서 `PalboxEditor.exe`를 열면 독립된 데스크톱 창이 열립니다. Windows WebView2 런타임이 필요합니다. 세이브를 읽고 저장하려면 별도로 준비한 `nanachi_ooz.dll`을 실행 파일과 같은 폴더에 둡니다. 선택 사항인 팰과 아이템 아이콘은 `assets/pals`와 `assets/items`에 둡니다. 아이콘이 없으면 이름 약자가 표시됩니다.
 
@@ -16,7 +52,13 @@ assets/
 4. **변경 검토 · 저장**에서 대상 월드와 변경 내용을 확인한 뒤 **백업하고 월드에 적용**을 누릅니다. 바뀌는 저장 파일만 백업한 다음 열린 월드에 반영합니다. 이 PC에서 팰월드나 전용 서버가 실행 중이면 종료한 뒤 월드를 다시 엽니다.
 5. **백업 관리**에서 월드별 백업을 확인하고 복원할 수 있습니다. 복원 전 현재 파일도 별도로 백업합니다. 백업 기본 경로는 `%LOCALAPPDATA%\PalboxEditor\Backups` 아래의 월드별 폴더입니다. 외부로 수정본을 가져갈 때는 검토 창의 **별도 파일로 저장**을 사용합니다.
 
-## 편집 항목
+<br />
+
+<div align="center">
+
+## 🎮 편집 항목 / Editing
+
+</div>
 
 - **팰 관리**에서는 팰 추가·삭제, 레벨·응축·개체값·친밀도·성별·각성·우두머리, 패시브와 장착 액티브 스킬, 팰 영혼과 노동 적성 추가 랭크를 편집할 수 있습니다.
 - 패시브와 액티브 스킬 조합은 각각 이름을 달아 저장할 수 있습니다. 프리셋은 `%APPDATA%\PalboxEditor\presets.json`에 보관합니다.
@@ -30,7 +72,15 @@ assets/
 
 내보낼 때 입력 파일이 열린 시점과 같은지 검사합니다. 편집 전 GVAS를 다시 인코딩해 원본과 바이트 단위로 비교하고, 편집 후 재압축한 파일을 다시 풀어 내용이 일치하는지 확인합니다. 앱은 별도의 HTTP 포트를 열지 않습니다.
 
-## 팰 프로필 아이콘
+<br />
+
+<div align="center">
+
+## 🎨 이미지와 데이터 / Credits
+
+</div>
+
+### 팰 프로필 아이콘
 
 목록과 상세 화면, 팰 추가 미리보기 및 교배 경로에 `assets/pals/index.json`으로 연결한 로컬 그림을 표시합니다. 그림이 없는 경우에는 이름으로 만든 작은 표식이 표시됩니다.
 
@@ -40,7 +90,13 @@ assets/
 
 팰 영혼과 노동 적성 아이콘은 PalStudio와 [Palworld Breeding Calculator의 게임 아이콘](https://github.com/ICSharperNow/palworld-breeding-calculator/tree/2d622d64140fc90b1ac913c139d91dfd150d15dd/data/raw/workicons)에서 가져왔습니다.
 
-## 빌드
+<br />
+
+<div align="center">
+
+## 🛠️ 빌드 / Build
+
+</div>
 
 Go 1.23 이상을 사용하는 Windows x64 환경에서 실행합니다.
 
