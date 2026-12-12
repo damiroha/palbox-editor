@@ -32,7 +32,7 @@ assets/
 
 ## 팰 프로필 아이콘
 
-목록과 상세 화면, 팰 추가 미리보기 및 교배 경로에 `assets/pals/index.json`으로 연결한 로컬 그림을 표시합니다. 그림이 없는 경우에는 이름으로 만든 작은 표식이 표시됩니다. 게임 이미지와 아이콘은 Git에서 제외되므로 새로 체크아웃한 저장소에는 들어 있지 않습니다.
+목록과 상세 화면, 팰 추가 미리보기 및 교배 경로에 `assets/pals/index.json`으로 연결한 로컬 그림을 표시합니다. 그림이 없는 경우에는 이름으로 만든 작은 표식이 표시됩니다.
 
 팰 이미지 저작권은 Pocketpair 등 각 권리자에게 있습니다. 도감과 종족을 대조하고, PalStudio의 공개 데이터에서 프로필 그림을 가져왔습니다. 달의 군주 레이드 변형은 palworld.tools의 그림을 사용하며, 손 부위에는 같은 달의 군주의 대표 그림을 표시합니다. [Palworld Database Wiki](https://paldb.cc/ko/Pals_Table) · [PalStudio 이미지 출처](https://github.com/oMaN-Rod/palstudio/tree/69213343cbc42abeef8e68b249efad655f17649a/psp-ui/src/lib/assets/img) · [달의 군주 이미지 출처](https://www.palworld.tools/pals/moon-lord-raid)
 
@@ -44,10 +44,8 @@ assets/
 
 Go 1.23 이상을 사용하는 Windows x64 환경에서 실행합니다.
 
-- `run.bat`은 현재 소스를 임시 컴파일해 실행합니다.
-- `build.bat`은 현재 소스로 `PalboxEditor.exe`를 만듭니다. 기존 에디터가 실행 중이면 먼저 종료하세요.
-- 두 파일은 PATH의 Go를 찾고, 없으면 현재 개발 환경의 임시 Go 설치를 확인합니다. 다른 PC에서는 Go 1.23 이상을 설치해야 합니다.
-- EXE, 세이브 파일, 로컬 DLL, 게임 아이콘은 `.gitignore`로 제외합니다.
+- 개발 중에는 프로젝트 폴더에서 `go run -tags production .`으로 현재 소스를 실행할 수 있습니다.
+- 현재 실행 파일 `PalboxEditor.exe`, `nanachi_ooz.dll`과 `assets/pals`, `assets/items`는 Git에 포함되도록 설정했습니다. 세이브와 임시 빌드 결과는 제외합니다.
 - 새 체크아웃에서 세이브 기능을 사용하려면 Git, Bash, MinGW-w64 g++을 설치하고 프로젝트 루트에서 `bash third_party/oodle/prepare-codec.sh`를 실행해 DLL을 준비합니다.
 - 코드, 게임 유래 데이터와 이미지의 출처 및 배포 전 확인 사항은 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고하세요.
 

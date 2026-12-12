@@ -1,15 +1,19 @@
 # Local builds
 *.exe
+!/PalboxEditor.exe
 *.exe~
 *.test
 *.out
 *.tmp
-nanachi_ooz.dll
+/dist/
+/run.bat
+/build.bat
+/app icon 투명.png
+/pal-sphere-color-system.html
+/third_party/oodle/nanachi_ooz.dll
 third_party/oodle/nanachi_ooz.dll
 third_party/oodle/obj/
 third_party/oodle/ooz-zao/
-assets/pals/
-assets/items/
 web/stat-icons/*.webp
 
 # Game saves and exported archives
