@@ -5,6 +5,10 @@
 
   **팰월드 세이브를 한곳에서 살펴보고 편집하는 데스크톱 도구**
 
+  A Windows desktop save editor for Palworld.
+
+  **한국어** · [English](README.en.md)
+
   팰 관리부터 플레이어, 인벤토리와 교배 경로까지.
 
   ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=windows&logoColor=white)
