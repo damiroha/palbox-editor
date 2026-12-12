@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>팰박스 에디터</title>
+  <link rel="icon" type="image/png" href="app-icon.png">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inventory.css">
+  <script src="app.js" defer></script>
+  <script src="features.js" defer></script>
+  <script src="integrity.js" defer></script>
+  <script src="inventory.js" defer></script>
+  <script src="breeding.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="사이드바">
+      <header class="brand"><img class="brand-mark" src="app-icon.png" alt=""><span>팰박스 에디터</span></header>
+      <nav class="main-tabs" aria-label="편집 화면">
+        <button type="button" data-panel="pals" aria-controls="panel-pals" aria-pressed="true" disabled><span class="nav-icon pal-icon" aria-hidden="true"></span>팰 관리</button>
+        <button type="button" data-panel="players" aria-controls="panel-players" aria-pressed="false" disabled><span class="nav-icon player-icon" aria-hidden="true"></span>플레이어</button>
+        <button type="button" data-panel="storage" aria-controls="panel-storage" aria-pressed="false" disabled><span class="nav-icon storage-icon" aria-hidden="true"></span>인벤토리 · 거점</button>
+        <button type="button" data-panel="breeding" aria-controls="panel-breeding" aria-pressed="false" disabled><span class="nav-icon breeding-icon" aria-hidden="true"></span>교배 경로</button>
+      </nav>
+      <div class="sidebar-scroll">
+        <section class="world-section" aria-labelledby="world-title">
+          <header class="world-heading"><h2 id="world-title">월드</h2><button id="refresh" type="button" class="icon-button" title="월드 다시 검색" aria-label="월드 다시 검색"><span class="refresh-icon" aria-hidden="true"></span></button></header>
+          <div id="world-choices" class="world-choices" aria-label="검색된 월드"></div>
+          <details class="manual-world"><summary>다른 세이브 열기</summary>
+            <form id="manual" class="world-controls"><label class="sr-only" for="world-path">Level.sav 전체 경로</label><input id="world-path" placeholder="Level.sav 전체 경로" required><div class="actions"><button id="browse-world" type="button" hidden>파일 찾기</button><button>열기</button></div></form>
+          </details>
+        </section>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <div class="view-heading"><details id="active-world" hidden><summary id="active-name"></summary><p id="active-path"></p></details><h1 id="view-title">월드 열기</h1></div>
+        <div class="top-actions">
+          <span id="draft-count" hidden></span>
+          <button id="export" class="primary" hidden disabled>변경 검토 · 저장</button>
+          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <div class="main-content">
+        <section id="empty-world" class="empty-world" aria-labelledby="empty-world-title">
+          <span class="empty-world-mark" aria-hidden="true"><img class="brand-mark" src="app-icon.png" alt=""></span>
+          <h2 id="empty-world-title">편집할 월드를 선택하세요</h2>
+          <p>Steam 세이브를 선택하거나 다른 <code>Level.sav</code>를 열 수 있습니다.</p>
+        </section>
+        <div id="workspace" hidden>
+      <div id="panel-pals" class="workspace">
+      <section class="roster panel" aria-labelledby="roster-title">
+        <div class="section-head"><div><h2 id="roster-title">보유 팰</h2><span id="pal-count"></span></div><button id="add-pal-open" type="button">+ 팰 추가</button></div>
+        <div class="filters">
+          <label class="sr-only" for="search">팰 검색</label><input type="search" id="search" placeholder="팰 이름, 별명 또는 종족 ID">
+          <details class="advanced-filters">
+          <summary>상세 필터 <span id="filter-count" class="muted"></span></summary>
+          <div class="advanced-filter-grid">
+          <label class="sr-only" for="location">팰 위치</label><select id="location"><option value="">모든 위치</option><option value="party">파티</option><option value="box">팰박스</option><option value="base">거점</option><option value="unknown">위치 미확인</option></select>
+          <label class="sr-only" for="owner">소유자</label><select id="owner"><option value="">모든 소유자</option></select>
+          <select id="pal-sort" aria-label="정렬"><option value="name">이름순</option><option value="level-desc">레벨 높은순</option><option value="level-asc">레벨 낮은순</option><option value="work">작업 적성 높은순</option></select>
+          <select id="pal-alpha" aria-label="우두머리"><option value="">전체 팰</option><option value="yes">우두머리</option><option value="no">일반</option></select>
+          <input id="pal-level-min" type="number" min="1" max="80" placeholder="최소 레벨" aria-label="최소 레벨">
+          <input id="pal-level-max" type="number" min="1" max="80" placeholder="최대 레벨" aria-label="최대 레벨">
+          <select id="pal-passive-filter" aria-label="패시브 필터"><option value="">모든 패시브</option></select>
+          <select id="pal-passive-mode" aria-label="패시브 보유 여부"><option value="has">패시브 보유</option><option value="missing">패시브 없음</option></select>
+          <select id="pal-work-filter" aria-label="작업 적성"><option value="">모든 작업 적성</option></select>
+          </div>
+          </details>
+          <div class="bulk-toolbar"><button type="button" id="bulk-toggle">여러 팰 선택</button><button type="button" id="bulk-all" hidden>검색 결과 전체 선택</button><button type="button" id="bulk-edit" hidden disabled>일괄 편집</button><button type="button" id="bulk-delete" class="danger" hidden disabled>일괄 삭제</button></div>
+        </div>
+        <div id="pal-list" class="pal-list" aria-label="팰 목록"></div>
+      </section>
+
+      <section class="editor panel" aria-labelledby="pal-title">
+        <div class="section-head"><div class="profile-heading"><div id="pal-profile" hidden></div><div><h2 id="pal-title">팰 선택</h2><p id="pal-description" class="muted">목록에서 편집할 팰을 골라 주세요.</p></div></div><div class="actions"><button id="inspect-pal" type="button" class="quiet" aria-haspopup="dialog" aria-controls="integrity-dialog" hidden>무결성 검사 · 베타</button><button id="reset" class="quiet" hidden>되돌리기</button><button id="delete-pal" class="danger quiet" hidden>삭제</button></div></div>
+        <p id="deleted-note" class="empty" hidden>삭제가 예약되어 있습니다. 변경 검토에서 취소할 수 있어요.</p>
+        <form id="pal-form" hidden>
+          <nav class="sub-tabs" aria-label="팰 상세 설정">
+            <button type="button" data-pal-tab="growth" aria-pressed="true">성장</button>
+            <button type="button" data-pal-tab="skills" aria-pressed="false">패시브 · 기술</button>
+            <button type="button" data-pal-tab="work" aria-pressed="false">영혼 · 노동</button>
+          </nav>
+          <div id="pal-growth">
+          <fieldset><legend>성장</legend><div class="number-grid">
+            <label>레벨<input id="level" type="number" min="1" max="80" step="1" required></label>
+            <label>응축 (0~4성)<input id="stars" type="number" min="0" max="4" step="1" required></label>
+          </div></fieldset>
+          <fieldset><legend>개체값</legend><div class="number-grid iv-grid">
+            <label>체력<input id="iv-hp" type="number" min="0" max="100" step="1" required></label>
+            <label>공격<input id="iv-shot" type="number" min="0" max="100" step="1" required></label>
+            <label>방어<input id="iv-defense" type="number" min="0" max="100" step="1" required></label>
+            <label>근접<input id="iv-melee" type="number" min="0" max="100" step="1" required></label>
+          </div></fieldset>
+          <fieldset><legend>특성</legend><div class="number-grid">
+            <label>성별<select id="gender"><option value="">미지정</option><option value="Male">수컷</option><option value="Female">암컷</option></select></label>
+            <label>친밀도<input id="friendship" type="number" min="0" max="200000" required></label>
+          </div><div class="checkboxes"><label><input id="alpha" type="checkbox"> 우두머리</label><label><input id="awakened" type="checkbox"> 각성</label></div></fieldset>
+          </div>
+          <div id="pal-skills" hidden>
+          <fieldset><legend>패시브 <span id="passive-count"></span></legend>
+            <div id="passive-presets" class="preset-bar"></div>
+            <div class="passive-selection">
+              <div id="selected-passives" class="chips"></div>
+              <button id="open-passive-picker" type="button" aria-haspopup="dialog" aria-controls="passive-picker" disabled>+ 패시브 추가</button>
+            </div>
+          </fieldset>
+          <fieldset><legend>액티브 스킬 <span id="skill-count" class="muted"></span></legend><div id="selected-skills" class="chips"></div>
+            <div id="skill-presets" class="preset-bar"></div>
+            <label class="sr-only" for="skill-search">액티브 스킬 검색</label><input type="search" id="skill-search" placeholder="액티브 스킬 검색">
+            <div id="skill-options" class="passive-options" aria-label="추가할 액티브 스킬"></div>
+          </fieldset>
+          </div>
+          <div id="pal-work" hidden>
+            <fieldset><legend>팰 영혼 강화</legend><div class="number-grid iv-grid" id="soul-fields"></div></fieldset>
+            <fieldset><legend>노동 적성</legend><p class="work-rank-help" id="work-rank-help"></p><div class="number-grid iv-grid" id="work-fields"></div></fieldset>
+          </div>
+        </form>
+      </section>
+      </div>
+      <section id="panel-players" class="player-screen" hidden aria-labelledby="players-title">
+        <header class="player-header"><div><h2 id="players-title">플레이어 편집</h2><p class="muted">레벨과 스탯을 조정하세요</p></div><label><span class="sr-only">플레이어</span><select id="player-choice"></select></label></header>
+        <div id="player-fields" class="player-fields"></div>
+      </section>
+      <section id="panel-storage" class="inventory" hidden aria-labelledby="view-title">
+        <div class="inventory-toolbar">
+          <label><span class="sr-only">보관함</span><select id="storage-choice"></select></label>
+          <label><span class="sr-only">보관 중인 아이템 검색</span><input type="search" id="storage-search" placeholder="아이템 검색"></label>
+          <button id="open-item-picker" type="button" aria-haspopup="dialog" aria-controls="item-picker" disabled>+ 아이템 추가</button>
+        </div>
+        <div class="inventory-layout">
+          <section class="panel inventory-slots" aria-label="보관함 슬롯">
+            <div id="storage-slots" class="item-slot-grid"></div>
+          </section>
+          <aside id="storage-detail" class="panel item-detail" aria-label="선택한 아이템"></aside>
+        </div>
+      </section>
+      <section id="panel-breeding" hidden aria-labelledby="breeding-title">
+        <div class="panel breeding-panel">
+          <div class="section-head"><h2 id="breeding-title">목표 팰 교배</h2><span id="breeding-version" class="muted"></span></div>
+          <div class="breeding-modes" role="group" aria-label="교배 계산 방식">
+            <button id="breed-from-owned" type="button" aria-pressed="true" disabled>보유 팰 최단 경로</button>
+            <button id="breed-all-pals" type="button" aria-pressed="false">전체 팰 교배 조합</button>
+          </div>
+          <form id="breeding-form" class="breeding-form">
+            <label id="breeding-owner-field">보유 범위<select id="breeding-owner"></select></label>
+            <div class="breeding-goal"><span id="breeding-goal-label">목표 팰</span><button id="choose-breeding-target" type="button" aria-haspopup="dialog" aria-controls="breeding-picker" aria-labelledby="breeding-goal-label breeding-target-name" disabled><span id="breeding-target-name">팰 선택</span></button></div>
+            <button id="calculate-breeding" class="primary" disabled>경로 계산</button>
+          </form>
+          <div id="breeding-passive-goal" class="breeding-passive-goal"><span>목표 패시브</span><div id="breeding-passive-selected" class="chips"></div><button type="button" id="breeding-add-passive" aria-haspopup="dialog" aria-controls="breeding-passive-picker">+ 패시브 추가</button><p class="muted">보유 팰의 패시브 유전을 가정해 경로를 계산합니다.</p></div>
+        </div>
+        <p id="breeding-summary" class="breeding-summary muted" role="status"></p>
+        <label id="breed-parent-filter" class="breed-parent-filter" hidden><span class="sr-only">부모 팰로 조합 검색</span><input id="breed-parent-query" type="search" placeholder="부모 팰로 조합 검색"></label>
+        <ol id="breeding-steps" class="breeding-steps" aria-label="교배 순서"></ol>
+        <button id="more-breeding-pairs" class="quiet" type="button" hidden>조합 더 보기</button>
+      </section>
+        </div>
+      </div>
+      <footer class="world-status"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite">Steam 세이브를 검색하고 있습니다.</p><button id="manage-backups" type="button" class="quiet" hidden>백업 관리</button><button id="open-backup" type="button" class="quiet" hidden>최근 백업 폴더 열기</button></footer>
+    </main>
+  </div>
+  <dialog id="passive-picker" class="passive-picker" aria-labelledby="passive-picker-title">
+    <div class="passive-picker-heading">
+      <h2 id="passive-picker-title">패시브 추가</h2>
+      <span id="passive-picker-count" class="muted"></span>
+    </div>
+    <label class="sr-only" for="passive-search">패시브 검색</label>
+    <input id="passive-search" type="search" placeholder="이름, 효과 또는 ID로 검색" autocomplete="off" autofocus>
+    <div id="passive-options" class="passive-picker-results" aria-label="패시브 검색 결과"></div>
+    <div class="dialog-actions"><button id="close-passive-picker" type="button">닫기</button></div>
+  </dialog>
+  <dialog id="item-picker" class="item-picker" aria-labelledby="item-picker-title">
+    <h2 id="item-picker-title">아이템 추가</h2>
+    <label class="sr-only" for="item-picker-search">추가할 아이템 검색</label>
+    <input id="item-picker-search" type="search" placeholder="이름이나 아이템 ID로 검색" autocomplete="off" autofocus>
+    <div id="item-picker-results" class="item-slot-grid" aria-label="추가할 아이템"></div>
+    <form id="item-picker-form">
+      <div id="item-picker-selection" class="item-picker-selection muted">아이템 선택</div>
+      <label><span class="sr-only">추가 수량</span><input id="item-picker-quantity" type="number" min="1" max="99999" step="1" value="1" required></label>
+      <button id="close-item-picker" type="button">닫기</button>
+      <button id="queue-item" class="primary" disabled>추가 예약</button>
+    </form>
+  </dialog>
+  <dialog id="breeding-picker" class="passive-picker" aria-labelledby="breeding-picker-title">
+    <div class="passive-picker-heading"><h2 id="breeding-picker-title">목표 팰 선택</h2></div>
+    <label class="sr-only" for="breeding-search">목표 팰 검색</label>
+    <input id="breeding-search" type="search" placeholder="팰 이름이나 종족 ID로 검색" autocomplete="off" autofocus>
+    <div id="breeding-options" class="passive-picker-results" aria-label="목표 팰 검색 결과"></div>
+    <div class="dialog-actions"><button id="close-breeding-picker" type="button">닫기</button></div>
+  </dialog>
+  <dialog id="breeding-passive-picker" class="passive-picker" aria-labelledby="breeding-passive-title">
+    <div class="passive-picker-heading"><h2 id="breeding-passive-title">목표 패시브 추가</h2><span id="breeding-passive-count" class="muted"></span></div>
+    <label class="sr-only" for="breeding-passive-search">목표 패시브 검색</label>
+    <input id="breeding-passive-search" type="search" placeholder="이름, 효과 또는 ID로 검색" autocomplete="off">
+    <div id="breeding-passive-options" class="passive-picker-results" aria-label="목표 패시브 검색 결과"></div>
+    <div class="dialog-actions"><button id="breeding-passive-close" type="button">닫기</button></div>
+  </dialog>
+  <dialog id="add-pal-dialog" aria-labelledby="add-pal-title">
+    <form id="add-pal-form">
+      <h2 id="add-pal-title">팰박스에 팰 추가</h2>
+      <div class="add-pal-settings"><label>플레이어<select id="add-pal-player" required></select></label><label>레벨<input id="add-pal-level" type="number" min="1" max="80" value="1" required></label></div>
+      <label>팰 검색<input id="species-search" type="search" placeholder="팰 이름 또는 종족 ID" autocomplete="off"></label>
+      <select id="species-choice" hidden aria-label="선택한 팰"></select>
+      <div id="species-results" class="species-results" aria-label="팰 검색 결과"></div>
+      <div id="species-preview" class="species-preview" hidden></div>
+      <div class="dialog-actions"><button id="add-pal-cancel" type="button">취소</button><button id="add-pal-submit" class="primary" disabled>추가 예약</button></div>
+    </form>
+  </dialog>
+  <dialog id="integrity-dialog" aria-labelledby="integrity-title">
+    <h2 id="integrity-title">팰 무결성 검사 · 베타</h2>
+    <p id="integrity-summary"></p>
+    <div id="integrity-results"></div>
+    <form method="dialog" class="dialog-actions"><button autofocus>닫기</button></form>
+  </dialog>
+  <dialog id="bulk-dialog" aria-labelledby="bulk-title">
+    <form id="bulk-form">
+      <h2 id="bulk-title">선택한 팰 편집</h2>
+      <p id="bulk-count" class="muted"></p>
+      <label>작업<select id="bulk-operation"><option value="level">레벨 변경</option><option value="passive">패시브 추가</option><option value="delete">삭제 예약</option></select></label>
+      <label id="bulk-level-field">레벨<input id="bulk-level" type="number" min="1" max="80" value="1"></label>
+      <label id="bulk-passive-field" hidden>패시브<select id="bulk-passive"></select></label>
+      <p id="bulk-message" class="muted"></p>
+      <div class="dialog-actions"><button type="button" id="bulk-cancel">취소</button><button class="primary">변경 예약</button></div>
+    </form>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-title">
+    <h2 id="backup-title">월드 백업</h2>
+    <p class="muted">복원하기 전에 현재 파일을 새 백업으로 보관합니다.</p>
+    <div id="backup-list" class="backup-list"></div>
+    <div class="dialog-actions"><button type="button" id="backup-close">닫기</button></div>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <h2 id="review-title">저장할 변경 사항</h2>
+    <p class="muted" id="review-format"></p>
+    <div id="review-list"></div>
+    <div class="dialog-actions"><button id="review-close" type="button">돌아가기</button><button id="review-download" type="button">별도 파일로 저장</button><button id="review-apply" type="button" class="primary" hidden>백업하고 월드에 적용</button></div>
+  </dialog>
+</body>
+</html>

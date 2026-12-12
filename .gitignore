@@ -1,0 +1,29 @@
+# Local builds
+*.exe
+*.exe~
+*.test
+*.out
+*.tmp
+nanachi_ooz.dll
+third_party/oodle/nanachi_ooz.dll
+third_party/oodle/obj/
+third_party/oodle/ooz-zao/
+assets/pals/
+assets/items/
+web/stat-icons/*.webp
+
+# Game saves and exported archives
+*.sav
+*.sav.bak
+*.zip
+
+# Editor and OS files
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+Desktop.ini
+
+# Local artwork source and generated concepts
+*.chickxel
+Gemini_Generated_Image_*.png
