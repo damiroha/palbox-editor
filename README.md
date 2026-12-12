@@ -32,6 +32,20 @@
 - **교배 경로** — 보유 팰을 활용한 최단 경로와 부모 조합 탐색
 - **백업과 복원** — 적용 전 백업, 월드별 백업 관리 및 별도 파일 저장
 
+### 실행 화면
+
+개인 세이브 정보를 제외한 화면입니다. 동일한 UI의 개발용 브라우저 화면에서 캡처했으며, 팰 관리·플레이어·인벤토리 화면에는 예시 데이터를 사용했습니다.
+
+| 팰 관리 | 플레이어 |
+| --- | --- |
+| ![예시 팰 관리 화면](output/playwright/pals.png) | ![예시 플레이어 편집 화면](output/playwright/player.png) |
+
+| 인벤토리 · 거점 | 교배 조합 |
+| --- | --- |
+| ![예시 인벤토리 화면](output/playwright/inventory.png) | ![아누비스의 부모 교배 조합 화면](output/playwright/breeding.png) |
+
+![월드 열기 화면](output/playwright/world.png)
+
 <br />
 
 <div align="center">
@@ -41,6 +55,12 @@
 </div>
 
 Windows x64에서 `PalboxEditor.exe`를 열면 독립된 데스크톱 창이 열립니다. Windows WebView2 런타임이 필요합니다. 세이브를 읽고 저장하려면 별도로 준비한 `nanachi_ooz.dll`을 실행 파일과 같은 폴더에 둡니다. 선택 사항인 팰과 아이템 아이콘은 `assets/pals`와 `assets/items`에 둡니다. 아이콘이 없으면 이름 약자가 표시됩니다.
+
+버전별 배포본은 [Releases](https://github.com/damiroha/palbox-editor/releases)에서 확인하세요. Windows x64 ZIP을 내려받으면 압축을 풀고 폴더 안의 `PalboxEditor.exe`를 실행합니다. 공개된 릴리스가 없다면 아직 배포 준비 중입니다.
+
+**게임 호환성:** Steam Windows의 `Level.sav` 구조를 대상으로 개발했습니다. 실제 테스트에 사용한 팰월드의 정확한 버전은 기록되지 않아 특정 버전과의 호환성은 아직 확인되지 않았습니다. Game Pass WGS와 글로벌 팰 상자는 지원하지 않습니다.
+
+**검증 상태:** 자동 테스트는 일부 코드와 형식 검사를 수행합니다. 실제 세이브가 필요한 테스트는 공개 테스트 데이터가 없어 생략될 수 있으며, 다른 PC나 서버에서의 작동은 별도로 검증되지 않았습니다. 문제를 발견하면 [버그 제보](https://github.com/damiroha/palbox-editor/issues/new/choose)에 게임 버전과 재현 순서를 남겨 주세요.
 
 ```text
 PalboxEditor.exe
@@ -105,8 +125,9 @@ assets/
 Go 1.23 이상을 사용하는 Windows x64 환경에서 실행합니다.
 
 - 개발 중에는 프로젝트 폴더에서 `go run -tags production .`으로 현재 소스를 실행할 수 있습니다.
-- 현재 실행 파일 `PalboxEditor.exe`, `nanachi_ooz.dll`과 `assets/pals`, `assets/items`는 Git에 포함되도록 설정했습니다. 세이브와 임시 빌드 결과는 제외합니다.
-- 새 체크아웃에서 세이브 기능을 사용하려면 Git, Bash, MinGW-w64 g++을 설치하고 프로젝트 루트에서 `bash third_party/oodle/prepare-codec.sh`를 실행해 DLL을 준비합니다.
+- EXE와 DLL은 소스 저장소에서 제외하며 릴리스 ZIP에 포함합니다. 소스에서 세이브 기능을 사용하려면 Git, Bash, MinGW-w64 g++을 설치하고 `bash third_party/oodle/prepare-codec.sh`로 DLL을 준비합니다.
+- GitHub Actions는 Windows에서 테스트하고, 버전 태그에 대해 ZIP과 SHA-256이 포함된 릴리스 초안을 만듭니다. 게시 전 검사와 권리 확인 절차는 [RELEASING.md](RELEASING.md)를 참고하세요.
+- 노동 적성·영혼 아이콘은 소스 저장소에 포함되며 빌드 시 실행 파일에 들어갑니다.
 - 코드, 게임 유래 데이터와 이미지의 출처 및 배포 전 확인 사항은 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고하세요.
 
 직접 빌드할 때는 다음 명령을 사용합니다.

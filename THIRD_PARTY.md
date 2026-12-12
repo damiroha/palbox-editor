@@ -10,8 +10,8 @@ The project's license is in `LICENSE`. The breeding catalog is derived from
 
 ## Save codec
 
-Saving requires `nanachi_ooz.dll`, which is included in the intended Git
-contents. The source checkout is excluded from Git.
+Saving requires `nanachi_ooz.dll`, which is built for releases and excluded
+from the source repository. The source checkout is also excluded from Git.
 `third_party/oodle/prepare-codec.sh` fetches
 [zao/ooz](https://github.com/zao/ooz) revision
 `ff5aeb9e45e362e8d6bb1199aa82406285dd2a18` and its submodules, then runs
@@ -35,8 +35,7 @@ Pocketpair's terms before publishing.
 
 The optional `assets/pals/`, `assets/items/` and
 `web/stat-icons/*.webp` contain game-derived artwork or icons from community
-projects. The portrait and item folders are intended to be included in Git;
-the stat icon source files are excluded, but are embedded in the executable.
+projects. The portrait, item and stat icon files are included in Git.
 The app falls back to text when portrait and item images are absent.
 Confirm the relevant rights before public distribution. These files were
 sourced from [PalStudio](https://github.com/oMaN-Rod/palstudio) and

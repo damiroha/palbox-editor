@@ -1,0 +1,40 @@
+name: 버그 제보
+description: 발생한 문제와 게임 환경을 알려 주세요.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 어떤 문제가 발생했나요?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 순서
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: 팰월드 버전과 플랫폼
+      placeholder: "예: Steam, 게임 버전"
+    validations:
+      required: true
+  - type: input
+    id: editor
+    attributes:
+      label: 에디터 버전 또는 커밋
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 오류 메시지와 추가 정보
+      description: 개인정보와 세이브 파일은 공개 이슈에 올리기 전에 확인해 주세요.
+  - type: checkboxes
+    id: backup
+    attributes:
+      label: 저장 데이터
+      options:
+        - label: 원본 세이브 백업을 확인했습니다.

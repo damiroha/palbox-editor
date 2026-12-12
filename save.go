@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/oodle"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/paldata"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/palsave"
+	"github.com/damiroha/palbox-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/oodle"
+	"github.com/damiroha/palbox-editor/internal/paldata"
+	"github.com/damiroha/palbox-editor/internal/palsave"
 )
 
 type worldChoice struct {

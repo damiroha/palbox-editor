@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // Adding a job to a pal that has never had a book used on it means creating

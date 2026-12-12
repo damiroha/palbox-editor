@@ -12,8 +12,8 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/paldata"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/palsave"
+	"github.com/damiroha/palbox-editor/internal/paldata"
+	"github.com/damiroha/palbox-editor/internal/palsave"
 )
 
 type preset struct {

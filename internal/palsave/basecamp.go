@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"unicode/utf16"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // Base camps and guilds live in RawData blobs rather than in the property

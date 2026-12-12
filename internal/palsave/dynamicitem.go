@@ -3,7 +3,7 @@ package palsave
 import (
 	"fmt"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // A weapon, tool, shield or piece of armour is not just a slot in a container.

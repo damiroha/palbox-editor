@@ -5,7 +5,7 @@ package palsave
 import (
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // palboxOf finds a player and their palbox: the container their existing pals

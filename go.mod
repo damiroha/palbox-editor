@@ -1,4 +1,4 @@
-module github.com/CrecentMoonBack/nanachi-palsave-editor
+module github.com/damiroha/palbox-editor
 
 go 1.23.0
 

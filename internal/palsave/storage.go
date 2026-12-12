@@ -1,6 +1,6 @@
 package palsave
 
-import "github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+import "github.com/damiroha/palbox-editor/internal/gvas"
 
 // Storage boxes, furnaces, feed bins — anything a base camp builds that holds
 // items — live in MapObjectSaveData, not in the base camp record itself.

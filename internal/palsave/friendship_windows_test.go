@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // This reads the friendship values the live save actually holds, which is the

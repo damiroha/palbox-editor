@@ -5,7 +5,7 @@ package palsave
 import (
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // firstPalWithWaza returns a pal that has an EquipWaza array.

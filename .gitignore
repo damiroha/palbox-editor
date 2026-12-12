@@ -1,6 +1,6 @@
 # Local builds
 *.exe
-!/PalboxEditor.exe
+/nanachi_ooz.dll
 *.exe~
 *.test
 *.out
@@ -14,7 +14,6 @@
 third_party/oodle/nanachi_ooz.dll
 third_party/oodle/obj/
 third_party/oodle/ooz-zao/
-web/stat-icons/*.webp
 
 # Game saves and exported archives
 *.sav
@@ -25,6 +24,7 @@ web/stat-icons/*.webp
 .vscode/
 .idea/
 .vs/
+.playwright-cli/
 Thumbs.db
 Desktop.ini
 

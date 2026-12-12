@@ -3,7 +3,7 @@ package palsave
 import (
 	"fmt"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // A Dimensional Pal Storage file — Players/<uid>_dps.sav, shown in-game as the

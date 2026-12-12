@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/oodle"
+	"github.com/damiroha/palbox-editor/internal/oodle"
 )
 
 // realGvas decompresses the live-server fixture down to raw GVAS bytes.

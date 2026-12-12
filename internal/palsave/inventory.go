@@ -3,7 +3,7 @@ package palsave
 import (
 	"fmt"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // SetItemCount changes how many of an item a container holds.

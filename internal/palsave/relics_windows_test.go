@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/oodle"
+	"github.com/damiroha/palbox-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/oodle"
 )
 
 // loadPlayerSave decodes the gitignored player fixture.

@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/breeding"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/paldata"
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/palsave"
+	"github.com/damiroha/palbox-editor/internal/breeding"
+	"github.com/damiroha/palbox-editor/internal/paldata"
+	"github.com/damiroha/palbox-editor/internal/palsave"
 )
 
 //go:embed web

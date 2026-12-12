@@ -32,6 +32,24 @@
 
 Run `PalboxEditor.exe` on Windows x64. The app requires the Windows WebView2 runtime. Place `nanachi_ooz.dll` beside the executable to read and write saves. Pal and item icons in `assets/pals` and `assets/items` are optional; initials are shown when an icon is missing.
 
+Screenshots show the development browser interface without personal save data. The Pal management, player and inventory screens use illustrative data.
+
+| Pal management | Player |
+| --- | --- |
+| ![Example Pal management](output/playwright/pals.png) | ![Example player editor](output/playwright/player.png) |
+
+| Inventory | Breeding combinations |
+| --- | --- |
+| ![Example inventory](output/playwright/inventory.png) | ![Anubis breeding combinations](output/playwright/breeding.png) |
+
+![Open world screen](output/playwright/world.png)
+
+Download a Windows x64 ZIP from [Releases](https://github.com/damiroha/palbox-editor/releases), extract it, and run the executable. If there is no published release, distribution is still being prepared.
+
+**Game compatibility:** Developed for Steam Windows `Level.sav` files. The exact game version used for local testing was not recorded, so no game version is yet confirmed compatible. Game Pass WGS and the global Pal storage are not supported.
+
+**Validation:** Automated tests cover code and format checks; tests requiring a real save may be skipped because no public fixture is included. Other PCs and servers have not been independently verified. Please [report bugs](https://github.com/damiroha/palbox-editor/issues/new/choose) with your game version and reproduction steps.
+
 ```text
 PalboxEditor.exe
 nanachi_ooz.dll
@@ -79,8 +97,9 @@ Inventory icons in `assets/items` use the same PalStudio snapshot. Pal Soul and 
 Build on Windows x64 with Go 1.23 or later.
 
 - For development, run `go run -tags production .` from the project folder.
-- The repository includes `PalboxEditor.exe`, `nanachi_ooz.dll`, `assets/pals`, and `assets/items`; save files and temporary build output are excluded.
+- EXE and DLL files are distributed in release ZIPs, rather than the source tree. The repository includes `assets/pals` and `assets/items`; save files and temporary build output are excluded.
 - To prepare the codec from a fresh checkout, install Git, Bash, and MinGW-w64 g++, then run `bash third_party/oodle/prepare-codec.sh` from the project root.
+- GitHub Actions runs Windows tests and prepares a draft release ZIP and checksum for version tags. See [RELEASING.md](RELEASING.md). Work suitability and soul icons are embedded in source builds.
 
 Build the executable with:
 

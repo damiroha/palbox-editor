@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/CrecentMoonBack/nanachi-palsave-editor/internal/gvas"
+	"github.com/damiroha/palbox-editor/internal/gvas"
 )
 
 // findPlayer returns the first player record in the fixture, along with the
